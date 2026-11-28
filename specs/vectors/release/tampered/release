@@ -1,0 +1,9 @@
+amiget-release: 1
+repository: org.amiget.test
+sequence: 1
+snapshot: snapshots/00000001
+index: snapshots/00000001/index.agix
+index-size: 5317
+index-sha256: d50dead9ecedef79c24117de3b7fa4933f4406b27872cfd06f8b49d828dfdf90
+created: 2026-11-28T00:00:00Z
+valid-until: 2099-12-31T23:59:59Z

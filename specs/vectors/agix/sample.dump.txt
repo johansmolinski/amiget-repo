@@ -1,0 +1,72 @@
+agix 1.0
+meta	created	2026-11-28T00:00:00Z
+meta	generator	amiget-repo gen-vectors 1
+meta	repository	org.amiget.test
+meta	sequence	1
+meta	title	amiget sample index\twith TAB, back\\slash, \x01 and\nnewline
+pkg	alpha-lib	software	Alpha Library	Sample library after an epoch bump	libraries/misc,development/libs
+ver	alpha-lib	1:0.9_1	snapshots/00000001/packages/pkg/alpha-lib/1-0.9-1.json	613	553d964e03bd2cfa5740cd271229d42e50d8179e4a2dcb2f74c02cbfe0815a61	0	0	0	0	0	0	0	0
+prov	alpha-lib	1:0.9_1	libalpha	1:0.9
+prov	alpha-lib	1:0.9_1	api:alpha	-
+ver	alpha-lib	2.0-beta1_1	snapshots/00000001/packages/pkg/alpha-lib/0-2.0-beta1-1.json	577	c51a135b54cf9f757c8a737c8fc389ffdb46a51992fc156b0f9833fef2279c4b	0	0	0	0	0	0	0	0
+prov	alpha-lib	2.0-beta1_1	libalpha	2.0-beta1
+ver	alpha-lib	1.0_2	snapshots/00000001/packages/pkg/alpha-lib/0-1.0-2.json	798	e0f014cbf535c4af71af73df34c03159b86e81a468dc9657f284e8a931e55411	37	6	2	3	60	1024	4096	0
+prov	alpha-lib	1.0_2	libalpha	1.0_2
+prov	alpha-lib	1.0_2	api:alpha	-
+ver	alpha-lib	1.0_1	snapshots/00000001/packages/pkg/alpha-lib/0-1.0-1.json	579	e35b658265e4652195f7af8e613f22a5184a031b1cbb81ede2aaea9c9f20e395	0	0	0	0	0	0	0	0
+prov	alpha-lib	1.0_1	libalpha	1.0
+prov	alpha-lib	1.0_1	api:alpha	-
+pkg	beta-tool	software	Beta Tööl	Uses back\\slash C:\\ paths (escaping test)	utilities/cli,utilities/misc
+ver	beta-tool	3.1_4	snapshots/00000001/packages/pkg/beta-tool/0-3.1-4.json	1046	69fa870e0c5098e9613424c32538b223fdc5f69e7f234f72be43028ef3059d4a	0	0	1	0	0	0	0	1
+dep	beta-tool	3.1_4	depends	0	0	alpha-lib	>=	1.0
+dep	beta-tool	3.1_4	depends	0	0	alpha-lib	<	3.0
+dep	beta-tool	3.1_4	depends	1	0	api:bsdsocket	-	-
+dep	beta-tool	3.1_4	depends	1	1	gamma-net	>=	2.1_3
+dep	beta-tool	3.1_4	depends	1	2	delta	!=	1.5
+dep	beta-tool	3.1_4	depends	2	0	libalpha	-	-
+dep	beta-tool	3.1_4	depends	3	0	gamma-net	>	1.0
+dep	beta-tool	3.1_4	depends	3	0	gamma-net	<=	9:1
+dep	beta-tool	3.1_4	depends	4	0	old-net	-	-
+dep	beta-tool	3.1_4	depends	4	1	gamma-net	>=	2.0
+dep	beta-tool	3.1_4	depends	4	1	gamma-net	<	3.0
+dep	beta-tool	3.1_4	depends	4	2	api:bsdsocket	>=	4
+dep	beta-tool	3.1_4	recommends	0	0	epsilon	>	0.5
+dep	beta-tool	3.1_4	suggests	0	0	zeta	<=	2
+dep	beta-tool	3.1_4	suggests	1	0	eta	=	1.0
+dep	beta-tool	3.1_4	conflicts	0	0	old-beta	<	1.0
+dep	beta-tool	3.1_4	replaces	0	0	old-beta	-	-
+pkg	delta	software	Delta	Complex requirement: os revision	utilities/misc
+ver	delta	1.5_1	snapshots/00000001/packages/pkg/delta/0-1.5-1.json	544	9d5abe24030127260e169d3072017505d8a6c50ec814d83b63a44cc84d4542d1	40	0	1	0	0	0	0	0
+ver	delta	1.4_1	snapshots/00000001/packages/pkg/delta/0-1.4-1.json	597	6e8bfe246e0dfefdcc73934ed40b2c6e862471a43818ff83309335ef2654bd73	39	0	1	0	0	1	0	0
+pkg	game:mystery-box	game	Mystery Box	Freeware game with almost everything unknown	
+game	game:mystery-box	Mystery Box	?	?	?	?	?	0	0	0	0	2	0	0	0	0
+ver	game:mystery-box	1.0_1	snapshots/00000001/packages/game/mystery-box/0-1.0-1.json	613	d04959a72eef72c84ac383a9e44f6ee09528214c395351af6d9049d80240897c	0	0	0	0	0	0	0	0
+pkg	game:sample-shooter	game	Sample Shooter	Sample WHDLoad game (WHDLoad)	games/shoot-em-up
+game	game:sample-shooter	Sample Shooter	Sample Shooter II: The Return;SS2	Example Soft	?	shoot-em-up,action	en,de	1991	2	9	13	1	10	512	0	1
+ver	game:sample-shooter	1.3_1	snapshots/00000001/packages/game/sample-shooter/0-1.3-1.json	1051	d9d7d32ccd4390e6ae77df40d8b032bbf3f79ad9cc4c01d20e6a5bd1c7745491	0	0	0	0	0	0	0	2
+dep	game:sample-shooter	1.3_1	depends	0	0	whdload	>=	10
+ver	game:sample-shooter	1.2_1	snapshots/00000001/packages/game/sample-shooter/0-1.2-1.json	1051	0e135259c189f0eec071c23d0b5d23aa54bc7386343347d6603b6dfb9bbc9eb7	0	0	0	0	0	0	0	2
+dep	game:sample-shooter	1.2_1	depends	0	0	whdload	>=	10
+pkg	gamma-net	software	Gamma Net	Sample TCP/IP stack	network/tcp
+ver	gamma-net	2.1_3	snapshots/00000001/packages/pkg/gamma-net/0-2.1-3.json	590	ba79063838866fd82f5974fe692cc6b391ce409a95a62eba51597f72fea43f9d	0	0	2	0	0	0	0	0
+prov	gamma-net	2.1_3	api:bsdsocket	4.2
+prov	gamma-net	2.1_3	amitcp	-
+pkg	meta-suite	meta	Sample Suite	Metapackage	meta
+ver	meta-suite	1.0_1	snapshots/00000001/packages/pkg/meta-suite/0-1.0-1.json	255	9c874eb0e46ef8acaca765603d60cb6a54bc1ee69b9a508ac19462c1865fdc14	0	0	0	0	0	0	0	0
+dep	meta-suite	1.0_1	depends	0	0	alpha-lib	-	-
+dep	meta-suite	1.0_1	depends	1	0	beta-tool	-	-
+pkg	net-probe	external	External network stack	Detects bsdsocket.library	
+ver	net-probe	1.0_1	snapshots/00000001/packages/pkg/net-probe/0-1.0-1.json	333	776bc4036436aac5e19110b563159145191c0befb9f3baaadfb5fdc43eb3caad	0	0	0	0	0	0	0	0
+prov	net-probe	1.0_1	api:bsdsocket	-
+pkg	whdload	software	WHDLoad (sample entry)	Sample entry	games/support
+ver	whdload	18.9_1	snapshots/00000001/packages/pkg/whdload/0-18.9-1.json	524	6c560904163e28da704bd0184093005170397117e97720671c20efaa3098ccdf	0	0	0	0	0	0	0	0
+srch	alpha-lib	alpha-lib\nalpha library\nsample library after an epoch bump\nlibraries/misc\ndevelopment/libs
+srch	beta-tool	beta-tool\nbeta tööl\nuses back\\slash c:\\ paths (escaping test)\nutilities/cli\nutilities/misc
+srch	delta	delta\ndelta\ncomplex requirement: os revision\nutilities/misc
+srch	game:mystery-box	game:mystery-box\nmystery box\nfreeware game with almost everything unknown\nmystery box
+srch	game:sample-shooter	game:sample-shooter\nsample shooter\nsample whdload game (whdload)\ngames/shoot-em-up\nsample shooter\nsample shooter ii: the return\nss2\nshoot-em-up\naction\nexample soft
+srch	gamma-net	gamma-net\ngamma net\nsample tcp/ip stack\nnetwork/tcp
+srch	meta-suite	meta-suite\nsample suite\nmetapackage\nmeta
+srch	net-probe	net-probe\nexternal network stack\ndetects bsdsocket.library
+srch	whdload	whdload\nwhdload (sample entry)\nsample entry\ngames/support
+end	9	14

@@ -1,0 +1,7 @@
+{
+  "format": 1,
+  "repository": "org.amiget.main",
+  "title": "amiget official repository (pre-release)",
+  "packages": "packages",
+  "artifacts": "artifacts"
+}

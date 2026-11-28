@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "revision": 1,
+  "license": {
+    "name": "Public Domain",
+    "redistributable": true
+  },
+  "quality": "tested",
+  "id": "delta",
+  "name": "Delta",
+  "version": "1.5",
+  "summary": "Complex requirement: os revision",
+  "categories": [
+    "utilities/misc"
+  ],
+  "requires": {
+    "os": ">= 40.68"
+  },
+  "sources": [
+    {
+      "id": "main",
+      "kind": "url",
+      "urls": [
+        "http://example.invalid/delta-1.5.lha"
+      ],
+      "filename": "delta-1.5.lha",
+      "size": 1024,
+      "sha256": "d95822cd7966b73b3bee3c438f227af1bc9119df24630f183bc2aa9bb7fdcfad",
+      "archive": "lha"
+    }
+  ],
+  "install": [
+    {
+      "op": "copy",
+      "source": "main",
+      "from": "Delta/Delta",
+      "to": "C:"
+    }
+  ]
+}

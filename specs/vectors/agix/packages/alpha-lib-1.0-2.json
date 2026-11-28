@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "revision": 2,
+  "license": {
+    "name": "Public Domain",
+    "redistributable": true
+  },
+  "quality": "tested",
+  "id": "alpha-lib",
+  "name": "Alpha Library",
+  "version": "1.0",
+  "summary": "Sample library, second packaging",
+  "categories": [
+    "libraries/misc"
+  ],
+  "provides": [
+    "libalpha = 1.0_2",
+    "api:alpha"
+  ],
+  "requires": {
+    "all": [
+      {
+        "os": ">= 37"
+      },
+      {
+        "cpu_feature": "isa020"
+      },
+      {
+        "cpu_feature": "fpu"
+      },
+      {
+        "chipset": [
+          "ecs",
+          "aga"
+        ]
+      },
+      {
+        "chip_ram": ">= 1048576"
+      },
+      {
+        "fast_ram": ">= 4194304"
+      },
+      {
+        "cpu": [
+          "68020",
+          "68030",
+          "68040",
+          "68060"
+        ]
+      },
+      {
+        "rtg": true
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "main",
+      "kind": "url",
+      "urls": [
+        "http://example.invalid/alpha-1.0.lha"
+      ],
+      "filename": "alpha-1.0.lha",
+      "size": 1024,
+      "sha256": "20edb6c1e3a0ed047214aad1935adbe7f027da5631f495655669e5e46f6a9434",
+      "archive": "lha"
+    }
+  ],
+  "install": [
+    {
+      "op": "copy",
+      "source": "main",
+      "from": "Alpha/alpha.library",
+      "to": "LIBS:"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+# amiget shared dependency-string parsing vectors (SPEC-001 §4.2). Authoritative.
+# Format: <input> TAB-SEPARATED => <canonical form> or ERROR
+# Canonical form: alternatives joined by " | ", constraints by ", ", single spaces around ops.
+mui >= 3.8	mui >= 3.8
+mui>=3.8	mui >= 3.8
+  mui   >=   3.8  	mui >= 3.8
+amissl >= 5.0, < 6.0	amissl >= 5.0, < 6.0
+amissl>=5.0,<6.0	amissl >= 5.0, < 6.0
+roadshow | miami | amitcp	roadshow | miami | amitcp
+roadshow|miami|amitcp	roadshow | miami | amitcp
+api:bsdsocket	api:bsdsocket
+api:bsdsocket >= 4	api:bsdsocket >= 4
+game:turrican2 = 1.3_2	game:turrican2 = 1.3_2
+foo != 1:2.0	foo != 1:2.0
+foo < 1.0-beta2	foo < 1.0-beta2
+a | b >= 2 | c < 3, > 1	a | b >= 2 | c < 3, > 1
+libfoo.x+y-z > 0	libfoo.x+y-z > 0
+	ERROR
+mui >=	ERROR
+mui >= 3.8,	ERROR
+| mui	ERROR
+mui |	ERROR
+mui || miami	ERROR
+Mui >= 3.8	ERROR
+mui => 3.8	ERROR
+mui >> 3.8	ERROR
+mui >= 3_8_1	ERROR
+mui >= _1	ERROR
+mui >= 3.8 4.0	ERROR
+ns:foo	ERROR
+game:	ERROR
+:foo	ERROR
+game:foo:bar	ERROR
+foo@repo	ERROR
+-foo	ERROR
+foo >= 1:	ERROR
+foo >= :1.0	ERROR
+foo == 1.0	ERROR

@@ -1,0 +1,4 @@
+amiget-key-rotation: 1
+repository: org.amiget.test
+serial: 1
+add: ed25519:f1f40c411abf8c392df34b969a7a6cfe9a671b7b2602f0daedf8b15fd81d6cbf

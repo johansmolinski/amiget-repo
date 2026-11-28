@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "revision": 1,
+  "license": {
+    "name": "Public Domain",
+    "redistributable": true
+  },
+  "quality": "tested",
+  "id": "delta",
+  "name": "Delta",
+  "version": "1.4",
+  "summary": "Complex requirement: negation",
+  "categories": [
+    "utilities/misc"
+  ],
+  "requires": {
+    "all": [
+      {
+        "os": ">= 39"
+      },
+      {
+        "not": {
+          "cpu": [
+            "68000"
+          ]
+        }
+      },
+      {
+        "chip_ram": ">= 1000"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "main",
+      "kind": "url",
+      "urls": [
+        "http://example.invalid/delta-1.4.lha"
+      ],
+      "filename": "delta-1.4.lha",
+      "size": 1024,
+      "sha256": "54a4e3a67690e56551f553c1a2ef9a82e0ad4dc88c2debff55bf3d7069797a29",
+      "archive": "lha"
+    }
+  ],
+  "install": [
+    {
+      "op": "copy",
+      "source": "main",
+      "from": "Delta/Delta",
+      "to": "C:"
+    }
+  ]
+}

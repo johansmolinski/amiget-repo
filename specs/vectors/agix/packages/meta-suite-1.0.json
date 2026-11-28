@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "revision": 1,
+  "license": {
+    "name": "Public Domain",
+    "redistributable": true
+  },
+  "quality": "tested",
+  "id": "meta-suite",
+  "kind": "meta",
+  "name": "Sample Suite",
+  "version": "1.0",
+  "summary": "Metapackage",
+  "categories": [
+    "meta"
+  ],
+  "depends": [
+    "alpha-lib",
+    "beta-tool"
+  ]
+}

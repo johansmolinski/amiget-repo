@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "revision": 1,
+  "license": {
+    "name": "Public Domain",
+    "redistributable": true
+  },
+  "quality": "tested",
+  "id": "whdload",
+  "name": "WHDLoad (sample entry)",
+  "version": "18.9",
+  "summary": "Sample entry",
+  "categories": [
+    "games/support"
+  ],
+  "sources": [
+    {
+      "id": "main",
+      "kind": "url",
+      "urls": [
+        "http://example.invalid/WHDLoad_usr.lha"
+      ],
+      "filename": "WHDLoad_usr.lha",
+      "size": 1024,
+      "sha256": "d94f8e37940f193fc0bef0eb81a79fe74744ef67c7af070237998b427a969966",
+      "archive": "lha"
+    }
+  ],
+  "install": [
+    {
+      "op": "copy",
+      "source": "main",
+      "from": "WHDLoad/C/WHDLoad",
+      "to": "C:"
+    }
+  ]
+}

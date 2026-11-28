@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "revision": 1,
+  "license": {
+    "name": "Public Domain",
+    "redistributable": true
+  },
+  "quality": "tested",
+  "id": "net-probe",
+  "kind": "external",
+  "name": "External network stack",
+  "version": "1.0",
+  "summary": "Detects bsdsocket.library",
+  "categories": [],
+  "provides": [
+    "api:bsdsocket"
+  ],
+  "probes": [
+    {
+      "file": "LIBS:bsdsocket.library",
+      "version": ">= 4.0"
+    }
+  ]
+}

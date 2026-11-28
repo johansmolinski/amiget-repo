@@ -1,0 +1,1539 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amiget.org/schemas/package-manifest-1.schema.json",
+  "title": "amiget package manifest, format 1 (SPEC-001)",
+  "description": "Structural schema. Semantic rules (dependency grammar, path grammar, references, the when rule of §7, ...) are enforced by amiget_repo.manifest.",
+  "type": "object",
+  "required": [
+    "format",
+    "id",
+    "name",
+    "version",
+    "revision",
+    "summary",
+    "categories",
+    "license"
+  ],
+  "properties": {
+    "format": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/ownPackageId"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^\\u0000-\\u001f]+$"
+    },
+    "kind": {
+      "enum": [
+        "software",
+        "game",
+        "meta",
+        "external"
+      ]
+    },
+    "version": {
+      "$ref": "#/$defs/upstreamVersion"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
+    "epoch": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[^\\u0000-\\u001f]+$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/category"
+      },
+      "uniqueItems": true
+    },
+    "license": {
+      "$ref": "#/$defs/license"
+    },
+    "homepage": {
+      "type": "string",
+      "pattern": "^(https?|ftp)://[^\\s]+$"
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "maintainers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "quality": {
+      "enum": [
+        "discovered",
+        "draft",
+        "validated",
+        "tested",
+        "published"
+      ]
+    },
+    "depends": {
+      "$ref": "#/$defs/depList"
+    },
+    "recommends": {
+      "$ref": "#/$defs/depList"
+    },
+    "suggests": {
+      "$ref": "#/$defs/depList"
+    },
+    "conflicts": {
+      "$ref": "#/$defs/depList"
+    },
+    "replaces": {
+      "$ref": "#/$defs/depList"
+    },
+    "provides": {
+      "$ref": "#/$defs/depList"
+    },
+    "requires": {
+      "$ref": "#/$defs/condition"
+    },
+    "options": {
+      "type": "object",
+      "patternProperties": {
+        "^(?!x-)[a-z0-9_-]{1,32}$": {
+          "$ref": "#/$defs/option"
+        },
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/variant"
+      },
+      "minItems": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "probes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/probe"
+      },
+      "minItems": 1
+    },
+    "install": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "game": {
+      "$ref": "#/$defs/game"
+    }
+  },
+  "patternProperties": {
+    "^x-": {}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "packageId": {
+      "type": "string",
+      "pattern": "^((game|api):)?[a-z0-9][a-z0-9.+-]{0,63}$"
+    },
+    "ownPackageId": {
+      "type": "string",
+      "pattern": "^(game:)?[a-z0-9][a-z0-9.+-]{0,63}$",
+      "description": "Package IDs; the api: namespace is capability-only (SPEC-001 §2.1)."
+    },
+    "upstreamVersion": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9.+~-]*$",
+      "maxLength": 255
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sha256List": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sha256"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "depString": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "SPEC-001 §4.2 dependency string; parsed by semantic validation"
+    },
+    "depList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/depString"
+      },
+      "uniqueItems": true
+    },
+    "category": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+(/[a-z0-9-]+)*$",
+      "maxLength": 128
+    },
+    "sourceId": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]{1,32}$"
+    },
+    "optionName": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]{1,32}$"
+    },
+    "variantId": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]{1,32}$"
+    },
+    "destination": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "SPEC-001 §9.1 destination; grammar checked by semantic validation"
+    },
+    "sourcePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    },
+    "pattern": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "condition": {
+      "type": "object",
+      "description": "SPEC-001 §5 condition. Exactly one predicate key (plus 'equals' for 'option').",
+      "properties": {
+        "all": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "any": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "not": {
+          "$ref": "#/$defs/condition"
+        },
+        "os": {
+          "type": "string",
+          "pattern": "^[ \t]*(>=|<=|!=|>|<|=)[ \t]*[0-9]+(\\.[0-9]+)?[ \t]*$"
+        },
+        "cpu": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "68000",
+              "68010",
+              "68020",
+              "68030",
+              "68040",
+              "68060"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "cpu_feature": {
+          "enum": [
+            "isa020",
+            "fpu",
+            "fpu-6888x",
+            "mmu",
+            "mul64",
+            "movep"
+          ]
+        },
+        "chipset": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "ocs",
+              "ecs",
+              "aga"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "rtg": {
+          "type": "boolean"
+        },
+        "chip_ram": {
+          "type": "string",
+          "pattern": "^[ \t]*(>=|<=|!=|>|<|=)[ \t]*[0-9]{1,20}[ \t]*$"
+        },
+        "fast_ram": {
+          "type": "string",
+          "pattern": "^[ \t]*(>=|<=|!=|>|<|=)[ \t]*[0-9]{1,20}[ \t]*$"
+        },
+        "option": {
+          "$ref": "#/$defs/optionName"
+        },
+        "equals": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "variant": {
+          "$ref": "#/$defs/variantId"
+        },
+        "platform": {
+          "const": "amigaos"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "all"
+          ]
+        },
+        {
+          "required": [
+            "any"
+          ]
+        },
+        {
+          "required": [
+            "not"
+          ]
+        },
+        {
+          "required": [
+            "os"
+          ]
+        },
+        {
+          "required": [
+            "cpu"
+          ]
+        },
+        {
+          "required": [
+            "cpu_feature"
+          ]
+        },
+        {
+          "required": [
+            "chipset"
+          ]
+        },
+        {
+          "required": [
+            "rtg"
+          ]
+        },
+        {
+          "required": [
+            "chip_ram"
+          ]
+        },
+        {
+          "required": [
+            "fast_ram"
+          ]
+        },
+        {
+          "required": [
+            "option",
+            "equals"
+          ]
+        },
+        {
+          "required": [
+            "variant"
+          ]
+        },
+        {
+          "required": [
+            "platform"
+          ]
+        }
+      ]
+    },
+    "license": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "spdx": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "redistributable": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "redistributable"
+      ]
+    },
+    "option": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "bool",
+            "enum",
+            "string"
+          ]
+        },
+        "default": {
+          "type": [
+            "boolean",
+            "string"
+          ]
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "default"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "bool"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "default": {
+                "type": "boolean"
+              }
+            },
+            "not": {
+              "required": [
+                "values"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "enum"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "values"
+            ],
+            "properties": {
+              "default": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "default": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._-]{0,64}$"
+              }
+            },
+            "not": {
+              "required": [
+                "values"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "variant": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/variantId"
+        },
+        "description": {
+          "type": "string"
+        },
+        "when": {
+          "$ref": "#/$defs/condition"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ]
+    },
+    "match": {
+      "type": "object",
+      "properties": {
+        "filename": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pattern"
+          },
+          "minItems": 1
+        },
+        "contains": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourcePath"
+          },
+          "minItems": 1
+        },
+        "slave": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "$ref": "#/$defs/sourcePath"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256List"
+            }
+          },
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false,
+          "required": [
+            "path"
+          ]
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256List"
+        },
+        "dataset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/sourceId"
+        },
+        "kind": {
+          "enum": [
+            "url",
+            "repo",
+            "user",
+            "none"
+          ]
+        },
+        "urls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(https?|ftp)://[^\\s]+$",
+            "maxLength": 2048
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._/-]+$",
+          "maxLength": 512
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[^/:\\u0000]+$"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "archive": {
+          "enum": [
+            "lha",
+            "zip",
+            "file",
+            "dir"
+          ]
+        },
+        "match": {
+          "$ref": "#/$defs/match"
+        },
+        "when": {
+          "$ref": "#/$defs/condition"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "url"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "urls",
+              "size",
+              "sha256",
+              "archive"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "path"
+                  ]
+                },
+                {
+                  "required": [
+                    "match"
+                  ]
+                }
+              ]
+            },
+            "properties": {
+              "archive": {
+                "enum": [
+                  "lha",
+                  "zip",
+                  "file"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "repo"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "path",
+              "size",
+              "sha256",
+              "archive"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "urls"
+                  ]
+                },
+                {
+                  "required": [
+                    "match"
+                  ]
+                }
+              ]
+            },
+            "properties": {
+              "archive": {
+                "enum": [
+                  "lha",
+                  "zip",
+                  "file"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "user"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "match",
+              "archive"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "urls"
+                  ]
+                },
+                {
+                  "required": [
+                    "path"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "none"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "urls"
+                  ]
+                },
+                {
+                  "required": [
+                    "path"
+                  ]
+                },
+                {
+                  "required": [
+                    "match"
+                  ]
+                },
+                {
+                  "required": [
+                    "sha256"
+                  ]
+                },
+                {
+                  "required": [
+                    "archive"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "probe": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/destination"
+        },
+        "resident_library": {
+          "type": "string",
+          "pattern": "^[^/:\\u0000]{1,255}$"
+        },
+        "rom": {
+          "type": "string",
+          "pattern": "^[^/:\\u0000]{1,255}$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256List"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "file"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "resident_library"
+                ]
+              },
+              {
+                "required": [
+                  "rom"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "resident_library"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "file"
+                ]
+              },
+              {
+                "required": [
+                  "rom"
+                ]
+              },
+              {
+                "required": [
+                  "sha256"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "rom",
+            "sha256"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "file"
+                ]
+              },
+              {
+                "required": [
+                  "resident_library"
+                ]
+              },
+              {
+                "required": [
+                  "version"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "step": {
+      "type": "object",
+      "required": [
+        "op"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "copy",
+            "copy_tree",
+            "copy_glob",
+            "mkdir",
+            "set_protection",
+            "set_comment",
+            "install_config",
+            "remove_owned"
+          ]
+        }
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "copy"
+            },
+            "when": {
+              "$ref": "#/$defs/condition"
+            },
+            "optional": {
+              "type": "boolean"
+            },
+            "source": {
+              "$ref": "#/$defs/sourceId"
+            },
+            "from": {
+              "$ref": "#/$defs/sourcePath"
+            },
+            "to": {
+              "$ref": "#/$defs/destination"
+            }
+          },
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "from",
+            "to"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "copy_tree"
+            },
+            "when": {
+              "$ref": "#/$defs/condition"
+            },
+            "optional": {
+              "type": "boolean"
+            },
+            "source": {
+              "$ref": "#/$defs/sourceId"
+            },
+            "from": {
+              "$ref": "#/$defs/sourcePath"
+            },
+            "to": {
+              "$ref": "#/$defs/destination"
+            },
+            "exclude": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/pattern"
+              },
+              "minItems": 1
+            }
+          },
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "from",
+            "to"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "copy_glob"
+            },
+            "when": {
+              "$ref": "#/$defs/condition"
+            },
+            "optional": {
+              "type": "boolean"
+            },
+            "source": {
+              "$ref": "#/$defs/sourceId"
+            },
+            "from": {
+              "$ref": "#/$defs/sourcePath"
+            },
+            "pattern": {
+              "$ref": "#/$defs/pattern"
+            },
+            "to": {
+              "$ref": "#/$defs/destination"
+            }
+          },
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "from",
+            "pattern",
+            "to"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "mkdir"
+            },
+            "when": {
+              "$ref": "#/$defs/condition"
+            },
+            "optional": {
+              "type": "boolean"
+            },
+            "path": {
+              "$ref": "#/$defs/destination"
+            }
+          },
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "path"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "set_protection"
+            },
+            "when": {
+              "$ref": "#/$defs/condition"
+            },
+            "optional": {
+              "type": "boolean"
+            },
+            "path": {
+              "$ref": "#/$defs/destination"
+            },
+            "protection": {
+              "type": "string",
+              "pattern": "^[hsparwed]{0,8}$"
+            }
+          },
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "path",
+            "protection"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "set_comment"
+            },
+            "when": {
+              "$ref": "#/$defs/condition"
+            },
+            "optional": {
+              "type": "boolean"
+            },
+            "path": {
+              "$ref": "#/$defs/destination"
+            },
+            "comment": {
+              "type": "string",
+              "maxLength": 79
+            }
+          },
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "path",
+            "comment"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "install_config"
+            },
+            "when": {
+              "$ref": "#/$defs/condition"
+            },
+            "optional": {
+              "type": "boolean"
+            },
+            "source": {
+              "$ref": "#/$defs/sourceId"
+            },
+            "from": {
+              "$ref": "#/$defs/sourcePath"
+            },
+            "to": {
+              "$ref": "#/$defs/destination"
+            },
+            "policy": {
+              "enum": [
+                "replace-unmodified",
+                "keep",
+                "alongside"
+              ]
+            }
+          },
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "from",
+            "to"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "remove_owned"
+            },
+            "when": {
+              "$ref": "#/$defs/condition"
+            },
+            "optional": {
+              "type": "boolean"
+            },
+            "path": {
+              "$ref": "#/$defs/destination"
+            }
+          },
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "path"
+          ]
+        }
+      ]
+    },
+    "fingerprint": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/sourcePath"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false,
+      "required": [
+        "path"
+      ],
+      "minProperties": 2
+    },
+    "dataset": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/variantId"
+        },
+        "description": {
+          "type": "string"
+        },
+        "fingerprints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fingerprint"
+          },
+          "minItems": 1
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ]
+    },
+    "edition": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/variantId"
+        },
+        "description": {
+          "type": "string"
+        },
+        "chipset": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "ocs",
+              "ecs",
+              "aga",
+              "cd32"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2}$"
+          },
+          "uniqueItems": true
+        },
+        "datasets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dataset"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ]
+    },
+    "game": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[^\\u0000-\\u001f]+$"
+        },
+        "alt_titles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "pattern": "^[^\\u0000-\\u001f]+$"
+          },
+          "uniqueItems": true
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1970,
+          "maximum": 2999
+        },
+        "developer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[^\\u0000-\\u001f]+$"
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[^\\u0000-\\u001f]+$"
+        },
+        "genres": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "uniqueItems": true,
+          "description": "Lowercase words from schemas/game-genres.txt (unknown genres are a lint warning)."
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2}$"
+          },
+          "uniqueItems": true
+        },
+        "chipset": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "ocs",
+              "ecs",
+              "aga",
+              "cd32"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "players": {
+          "type": "object",
+          "properties": {
+            "max": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 255
+            }
+          },
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false,
+          "required": [
+            "max"
+          ]
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "joystick",
+              "mouse",
+              "keyboard",
+              "cd32pad",
+              "lightgun"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "hardware": {
+          "type": "object",
+          "properties": {
+            "chip_ram_kib": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "fast_ram_kib": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "cpu_features": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "isa020",
+                  "fpu",
+                  "fpu-6888x",
+                  "mmu",
+                  "mul64",
+                  "movep"
+                ]
+              },
+              "uniqueItems": true
+            }
+          },
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false
+        },
+        "whdload": {
+          "type": "object",
+          "properties": {
+            "install_name": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._+&!'()-]{1,64}$"
+            },
+            "min_version": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "slaves": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "$ref": "#/$defs/sourcePath"
+                  },
+                  "version": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "sha256": {
+                    "$ref": "#/$defs/sha256"
+                  },
+                  "requires_version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "datasets": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/variantId"
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "patternProperties": {
+                  "^x-": {}
+                },
+                "additionalProperties": false,
+                "required": [
+                  "path"
+                ]
+              }
+            },
+            "kickstart": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[^/:\\u0000]{1,255}$"
+                  },
+                  "sha256": {
+                    "$ref": "#/$defs/sha256List"
+                  }
+                },
+                "patternProperties": {
+                  "^x-": {}
+                },
+                "additionalProperties": false,
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          },
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false
+        },
+        "ids": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "pattern": "^[^\\u0000-\\u001f=]+$"
+          }
+        },
+        "data": {
+          "enum": [
+            "user",
+            "free",
+            "none"
+          ]
+        },
+        "editions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edition"
+          }
+        },
+        "provenance": {
+          "type": "object"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "data"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+Short:        Tiny synthetic CLI tool for amiget tests
+Author:       Jane Example <jane@example.invalid>
+Uploader:     jane example invalid (Jane Example)
+Type:         util/cli
+Version:      1.4b
+Replaces:     util/cli/MiniTool.lha
+Architecture: m68k-amigaos >= 3.0
+Requires:     MUI 3.8, 68020+ CPU,
+              reqtools.library
+Distribution: Freeware
+URL:          https://example.invalid/minitool
+
+MiniTool prints things. This readme is a synthetic test fixture (CC0).
+
+History:
+1.4b  fixed things

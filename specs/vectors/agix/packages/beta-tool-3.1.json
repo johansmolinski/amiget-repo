@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "revision": 4,
+  "license": {
+    "name": "Public Domain",
+    "redistributable": true
+  },
+  "quality": "tested",
+  "id": "beta-tool",
+  "name": "Beta Tööl",
+  "version": "3.1",
+  "summary": "Uses back\\slash C:\\ paths (escaping test)",
+  "categories": [
+    "utilities/cli",
+    "utilities/misc"
+  ],
+  "depends": [
+    "alpha-lib >= 1.0, < 3.0",
+    "api:bsdsocket | gamma-net >= 2.1_3 | delta != 1.5",
+    "libalpha",
+    "gamma-net > 1.0, <= 9:1",
+    "old-net | gamma-net >= 2.0, < 3.0 | api:bsdsocket >= 4"
+  ],
+  "recommends": [
+    "epsilon > 0.5"
+  ],
+  "suggests": [
+    "zeta <= 2",
+    "eta = 1.0"
+  ],
+  "conflicts": [
+    "old-beta < 1.0"
+  ],
+  "replaces": [
+    "old-beta"
+  ],
+  "requires": {
+    "any": [
+      {
+        "rtg": true
+      },
+      {
+        "chipset": [
+          "aga"
+        ]
+      }
+    ]
+  },
+  "options": {
+    "docs": {
+      "type": "bool",
+      "default": true
+    }
+  },
+  "variants": [
+    {
+      "id": "020",
+      "when": {
+        "cpu_feature": "isa020"
+      }
+    },
+    {
+      "id": "000"
+    }
+  ],
+  "sources": [
+    {
+      "id": "main",
+      "kind": "url",
+      "urls": [
+        "http://example.invalid/beta-tool-3.1.lha"
+      ],
+      "filename": "beta-tool-3.1.lha",
+      "size": 1024,
+      "sha256": "6827363cfe70a016d658320d22e94d78402ff55198ab8b6cf2fcf6b886ffa2e5",
+      "archive": "lha"
+    }
+  ],
+  "install": [
+    {
+      "op": "copy",
+      "source": "main",
+      "from": "BetaTool/C/Beta",
+      "to": "C:"
+    }
+  ]
+}

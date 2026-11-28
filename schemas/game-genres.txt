@@ -1,0 +1,35 @@
+# Controlled list of game genres for the SPEC-006 `game.genres` field.
+# One lowercase word per line ([a-z0-9-]). Unknown genres are a lint warning.
+# Extend by pull request; never remove a word that published manifests use.
+action
+adventure
+arcade
+beat-em-up
+board
+card
+casino
+compilation
+driving
+educational
+fighting
+flight
+interactive-fiction
+management
+maze
+music
+pinball
+platform
+point-and-click
+puzzle
+quiz
+racing
+rpg
+run-and-gun
+shoot-em-up
+shooter
+simulation
+sports
+strategy
+text-adventure
+trivia
+wargame

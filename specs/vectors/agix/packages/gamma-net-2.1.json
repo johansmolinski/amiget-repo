@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "revision": 3,
+  "license": {
+    "name": "Public Domain",
+    "redistributable": true
+  },
+  "quality": "tested",
+  "id": "gamma-net",
+  "name": "Gamma Net",
+  "version": "2.1",
+  "summary": "Sample TCP/IP stack",
+  "categories": [
+    "network/tcp"
+  ],
+  "provides": [
+    "api:bsdsocket = 4.2",
+    "amitcp"
+  ],
+  "requires": {
+    "rtg": true
+  },
+  "sources": [
+    {
+      "id": "main",
+      "kind": "url",
+      "urls": [
+        "http://example.invalid/gamma-2.1.lha"
+      ],
+      "filename": "gamma-2.1.lha",
+      "size": 1024,
+      "sha256": "dd5f456d0392f0fcfaafcb8cfc39d03f9ec2fbda3a36e9abb0f0c45d320118dc",
+      "archive": "lha"
+    }
+  ],
+  "install": [
+    {
+      "op": "copy",
+      "source": "main",
+      "from": "Gamma/bsdsocket.library",
+      "to": "LIBS:"
+    }
+  ]
+}

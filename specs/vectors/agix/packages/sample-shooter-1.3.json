@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "revision": 1,
+  "license": {
+    "name": "WHDLoad install: freeware; game: commercial",
+    "redistributable": false
+  },
+  "quality": "tested",
+  "id": "game:sample-shooter",
+  "kind": "game",
+  "name": "Sample Shooter",
+  "version": "1.3",
+  "summary": "Sample WHDLoad game (WHDLoad)",
+  "categories": [
+    "games/shoot-em-up"
+  ],
+  "depends": [
+    "whdload >= 10"
+  ],
+  "sources": [
+    {
+      "id": "game",
+      "kind": "user",
+      "archive": "lha",
+      "match": {
+        "filename": [
+          "SampleShooter*.lha"
+        ],
+        "contains": [
+          "SampleShooter/SampleShooter.slave"
+        ]
+      }
+    }
+  ],
+  "install": [
+    {
+      "op": "copy_tree",
+      "source": "game",
+      "from": "SampleShooter",
+      "to": "${GAMESDIR}/SampleShooter"
+    }
+  ],
+  "game": {
+    "title": "Sample Shooter",
+    "alt_titles": [
+      "Sample Shooter II: The Return",
+      "SS2"
+    ],
+    "year": 1991,
+    "developer": "Example Soft",
+    "genres": [
+      "shoot-em-up",
+      "action"
+    ],
+    "languages": [
+      "en",
+      "de"
+    ],
+    "chipset": [
+      "ocs",
+      "cd32"
+    ],
+    "players": {
+      "max": 2
+    },
+    "controls": [
+      "joystick",
+      "keyboard",
+      "cd32pad"
+    ],
+    "hardware": {
+      "chip_ram_kib": 512,
+      "cpu_features": [
+        "isa020"
+      ]
+    },
+    "whdload": {
+      "install_name": "SampleShooter",
+      "min_version": 10
+    },
+    "ids": {
+      "whdload": "SampleShooter",
+      "title": "sample-shooter",
+      "hol": "99999"
+    },
+    "data": "user"
+  }
+}

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# amiget-repo build output, caches and keys
+/out/
+/public/
+/publish/
+/.cache/
+/cache/
+/imports/
+/downloads/
+*.key
+keys-private/
+*.log
+# public TEST-ONLY key of the shared vectors (not secret, must be tracked)
+!specs/vectors/release/trusted.key

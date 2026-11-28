@@ -1,0 +1,158 @@
+{
+  "format": 1,
+  "id": "lha",
+  "name": "LhA",
+  "version": "2.15",
+  "revision": 1,
+  "summary": "Amiga LhA archiver (DRAFT, not yet tested)",
+  "categories": [
+    "utilities/archivers"
+  ],
+  "license": {
+    "name": "Unknown (see readme)",
+    "redistributable": false
+  },
+  "quality": "draft",
+  "provenance": {
+    "importer": "aminet",
+    "source": "https://aminet.net/util/arc/lha.readme",
+    "archive": "https://aminet.net/util/arc/lha.run",
+    "retrieved": "2026-11-28"
+  },
+  "description": "This are the 680x0-versions of Amiga LhA 2.15\n\nHistory:\n\n2.15   Sven Ottemann\n       \n        removed some forgotten debugoutput\n \n2.14   Sven Ottemann\n        \n        Fix: Y2K11 bug\n        \n        changed the default I/O Buffersize to 128k\n        changed the max  I/O Buffersize to 512k\n        changed the default Headerlevel to 1 \n        \n2.13   internal version\n\n2.12  (Sven Ottemann)\n        \n - Fix: a stringproblem reported by Alex Carmona\n        \n - Fix: softlinks were handled as dirs\n        reported by Christian Aichinger\n\n2.11 (Sven Ottemann)\n\n - Fix: a Enforcerhit/Greamreaper in the u-command\n   reported by Martin McKenzie\n\n - New: a WarpOS-version of LhA\n\n - some changes to reduce the number of contextswitches in\n   the WarpOS-version\n\n2.10 (Sven Ottemann)\n\n - Fix: the support of selfextracting archives was broken\n\n2.9 (Sven Ottemann)\n\n - Fix: the -lh1- decoding and enconding was broken in 2.8\n   (reported by Timo Sievänen)\n\n - Fix: the archive date was showed as xx-xx-105 instead xx-xx-05\n\n2.8 (Sven Ottemann)\n\n - Ported to AOS4\n\n - Fix: protection bits are set correct now\n   (reported by Richard Drummond)\n\n2.7 (Jim Cooper & David Tritscher)\n\n - FINALLY tracked down a crash problem with corrupted archives.\n   (Jim)\n\n - Lots more bullet-proofing. (Jim)\n\n - AMINET RELEASE\n\n2.4 (Jim Cooper & David Tritscher)\n\n - More fixes, cleanups, code-tightening.\n\n2.3 (Jim Cooper & David Tritscher)\n\n - Fixed final (I hope) prob with -Qm and output redirected to CON:.\n\n - Doc cleanups.\n\n2.2 (Jim Cooper & David Tritscher)\n\n - .guide translated to German, documentation cleaned up. (Martin)\n\n - .guide translated to French, documentation cleaned up. (D.Hervé)\n\n2.1 (Jim Cooper & David Tritscher)\n\n - Fix probs with -Qm & too narrow windows. (Jim)\n\n - Final cleanups, etc. before new Aminet release. (Jim)\n\n - Set up Web site - lha.warped.com - plain, but functional. (Jim)\n\n - AMINET RELEASE",
+  "authors": [
+    "ac-logic@freenet.de (S.Ottemann), S.Boberg, J.Cooper, D.Tritscher"
+  ],
+  "homepage": "http://lha.a1k.org",
+  "sources": [
+    {
+      "id": "main",
+      "kind": "url",
+      "urls": [
+        "https://aminet.net/util/arc/lha.run"
+      ],
+      "filename": "lha.run",
+      "size": 173803,
+      "sha256": "76bae515264fcc3e1c69058ff03a4bcb096152a732cf19fdb03cceee18932497",
+      "archive": "lha"
+    }
+  ],
+  "x-amiget-import": {
+    "aminet": {
+      "architecture": "m68k-amigaos",
+      "author": "ac-logic@freenet.de (S.Ottemann), S.Boberg, J.Cooper, D.Tritscher",
+      "short": "Amiga LhA (self extracting archive)",
+      "type": "util/arc",
+      "uploader": "polluks+aminet sdf lonestar org (Stefan Haubenthal)",
+      "url": "http://lha.a1k.org",
+      "version": "2.15"
+    },
+    "todo": [
+      "DRAFT: install recipe written by hand from the archive inspection; untested",
+      "archive is self-extracting (executable stub + LHA data); check client support",
+      "review license and redistribution terms",
+      "test on real hardware/emulator"
+    ],
+    "inspection": {
+      "entry_count": 6,
+      "top_level": [
+        "LhA.guide",
+        "SFXUsage.txt",
+        "lha_68020",
+        "lha_68040",
+        "lha_68k",
+        "lha_68k.readme"
+      ],
+      "readmes": [
+        "SFXUsage.txt",
+        "LhA.guide",
+        "lha_68k.readme"
+      ],
+      "installer_scripts": [],
+      "executables": [
+        "lha_68020",
+        "lha_68040",
+        "lha_68k"
+      ],
+      "libraries": [],
+      "ver_strings": [
+        {
+          "path": "lha_68020",
+          "ver": "$VER: LhA 2.15 68020+  Jan  3 2011"
+        },
+        {
+          "path": "lha_68040",
+          "ver": "$VER: LhA 2.15 68040+  Jan  3 2011"
+        },
+        {
+          "path": "lha_68k",
+          "ver": "$VER: LhA 2.15 68000+  Jan  3 2011"
+        }
+      ],
+      "unsafe_paths": [],
+      "warnings": []
+    }
+  },
+  "variants": [
+    {
+      "id": "040",
+      "description": "68040/68060 build",
+      "when": {
+        "cpu": [
+          "68040",
+          "68060"
+        ]
+      }
+    },
+    {
+      "id": "020",
+      "description": "68020+ build",
+      "when": {
+        "cpu_feature": "isa020"
+      }
+    },
+    {
+      "id": "000",
+      "description": "68000 build"
+    }
+  ],
+  "install": [
+    {
+      "op": "copy",
+      "source": "main",
+      "from": "lha_68040",
+      "to": "C:LhA",
+      "when": {
+        "variant": "040"
+      }
+    },
+    {
+      "op": "copy",
+      "source": "main",
+      "from": "lha_68020",
+      "to": "C:LhA",
+      "when": {
+        "variant": "020"
+      }
+    },
+    {
+      "op": "copy",
+      "source": "main",
+      "from": "lha_68k",
+      "to": "C:LhA",
+      "when": {
+        "variant": "000"
+      }
+    },
+    {
+      "op": "copy",
+      "source": "main",
+      "from": "LhA.guide",
+      "to": "${DOCDIR}/LhA/",
+      "optional": true
+    }
+  ],
+  "maintainers": [
+    "amiget project (draft)"
+  ]
+}

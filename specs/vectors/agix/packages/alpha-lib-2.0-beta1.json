@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "revision": 1,
+  "license": {
+    "name": "Public Domain",
+    "redistributable": true
+  },
+  "quality": "tested",
+  "id": "alpha-lib",
+  "name": "Alpha Library",
+  "version": "2.0-beta1",
+  "summary": "Sample library prerelease",
+  "categories": [
+    "libraries/misc"
+  ],
+  "provides": [
+    "libalpha = 2.0-beta1"
+  ],
+  "sources": [
+    {
+      "id": "main",
+      "kind": "url",
+      "urls": [
+        "http://example.invalid/alpha-2.0b1.lha"
+      ],
+      "filename": "alpha-2.0b1.lha",
+      "size": 1024,
+      "sha256": "1fc8f8aec1ccd9ede455d0200453251f6f1135307be2b48c0e56cc6403810a2d",
+      "archive": "lha"
+    }
+  ],
+  "install": [
+    {
+      "op": "copy",
+      "source": "main",
+      "from": "Alpha/alpha.library",
+      "to": "LIBS:"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "revision": 1,
+  "license": {
+    "name": "Public Domain",
+    "redistributable": true
+  },
+  "quality": "tested",
+  "id": "game:mystery-box",
+  "kind": "game",
+  "name": "Mystery Box",
+  "version": "1.0",
+  "summary": "Freeware game with almost everything unknown",
+  "categories": [],
+  "game": {
+    "title": "Mystery Box",
+    "data": "free"
+  },
+  "sources": [
+    {
+      "id": "main",
+      "kind": "url",
+      "urls": [
+        "http://example.invalid/MysteryBox.lha"
+      ],
+      "filename": "MysteryBox.lha",
+      "size": 1024,
+      "sha256": "43438ed0f982577ed7cd331388b4c4d4ec2429fea2969c1d4201b7d2e56cf10c",
+      "archive": "lha"
+    }
+  ],
+  "install": [
+    {
+      "op": "copy_tree",
+      "source": "main",
+      "from": "MysteryBox",
+      "to": "${GAMESDIR}/MysteryBox"
+    }
+  ]
+}

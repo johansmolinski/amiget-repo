@@ -1,0 +1,210 @@
+{
+  "format": 1,
+  "id": "reqtools",
+  "name": "ReqTools (user package)",
+  "version": "2.9a",
+  "revision": 1,
+  "summary": "ReqTools requester library, user package (DRAFT, not yet tested)",
+  "categories": [
+    "libraries/gui"
+  ],
+  "license": {
+    "name": "Unknown (see readme)",
+    "redistributable": false
+  },
+  "quality": "draft",
+  "provenance": {
+    "importer": "aminet",
+    "source": "https://aminet.net/util/libs/ReqToolsUsr.readme",
+    "archive": "https://aminet.net/util/libs/ReqToolsUsr.lha",
+    "retrieved": "2026-11-28"
+  },
+  "description": "---------------------------------------------------------------------\nNOTE: This is the user archive. There are no includes, autodocs, glue\n      code, catalog sources or example files included.\n---------------------------------------------------------------------\n\nreqtools.library is a standard Amiga shared, runtime library. The purpose\nof ReqTools is to make it a lot quicker and easier to build standard\nrequesters into your programs. ReqTools is designed with Commodore's style\nguidelines in mind, all requesters have the look-and-feel of AmigaDOS\nRelease 2.\n\nReqTools features the following requesters: a query requester, a string\nrequester, a number requester, a file requester, a font requester, a\npalette requester, a volume requester and a screenmode requester.\n\nAlso included are RTPatch (1.7) and RexxReqTools (1.3):\n\nRTPatch is a small program that will re-route functions from most popular\nrequester libraries to ReqTools. Libraries currently supported are Arp, Req\nand Asl. RTPatch will also patch some functions in Intuition to give you\nimproved system requesters.\n\nRexxReqTools gives ARexx users easy access to a large family of requesters.\nAll requesters are easy to use; they require one or no arguments. But the\nrequesters also have a lot of power through several optional arguments and\nthrough tagstrings. RexxReqTools itself doesn't implement any of these\nrequesters, it is a link between ARexx and ReqTools.\n\n\nRelease 2.9 (Library version 38.1436):\n\n\tHopefully fixed the problem that rtEZRequestA() could make the\n\trequester too wide when no gadgets were displayed. As I never\n\tnoticed the problem here, it is a bit hard to know for sure if it\n\treally is fixed.\n\n\tRTPatch 1.7 included.\n\n\tUpdated Deutsch, Finnish, Norwegian and Russian translations, and\n\tadded Serbian catalog sources (don't quite know if they're update\n\tthough ;).\n\nRelease 2.9a:\n\n\tRTPatch 1.7 was apparandly damaged in the 2.9 archive, so this\n\tre-upload simply includes a proper verison (the archive on my home\n\tpage was quickly updated, so it is still \"only\" 2.9 ;).\n\n\nReqTools 2.9 - reqtools.library\nCopyright © 1991-1994 Nico François\n            1995-1997 Magnus Holmgren",
+  "authors": [
+    "nico@augfl.be (Nico Francois), cmh@lls.se (Magnus Holmgren)"
+  ],
+  "sources": [
+    {
+      "id": "main",
+      "kind": "url",
+      "urls": [
+        "https://aminet.net/util/libs/ReqToolsUsr.lha"
+      ],
+      "filename": "ReqToolsUsr.lha",
+      "size": 171301,
+      "sha256": "0a70c72f709a6d6487f45d8a937b69ac7030b560dc34f76a9a365683058f86e3",
+      "archive": "lha"
+    }
+  ],
+  "x-amiget-import": {
+    "aminet": {
+      "architecture": "m68k-amigaos",
+      "author": "nico@augfl.be (Nico Francois), cmh@lls.se (Magnus Holmgren)",
+      "short": "ReqTools 2.9a - the requester toolkit (user)",
+      "type": "util/libs",
+      "uploader": "cmh lls se (Magnus Holmgren)"
+    },
+    "todo": [
+      "DRAFT: version 2.9a taken from the readme Short: line (no Version: header); confirm against the library",
+      "DRAFT: install recipe written by hand from the archive inspection; untested",
+      "review license and redistribution terms"
+    ],
+    "inspection": {
+      "entry_count": 66,
+      "top_level": [
+        "ReqTools",
+        "ReqTools.info"
+      ],
+      "readmes": [
+        "ReqTools/Catalogs/README",
+        "ReqTools/ReqTools.guide",
+        "ReqTools/ReqToolsUsr.readme",
+        "ReqTools/RexxReqTools/RexxReqTools.guide"
+      ],
+      "installer_scripts": [
+        "ReqTools/Install ReqTools",
+        "ReqTools/RexxReqTools/Install"
+      ],
+      "executables": [
+        "ReqTools/C/FixAG",
+        "ReqTools/Demo/demo",
+        "ReqTools/Prefs/CA_ReqTools",
+        "ReqTools/Prefs/ReqTools",
+        "ReqTools/RTPatch"
+      ],
+      "libraries": [
+        "ReqTools/libs/reqtools.library",
+        "ReqTools/RexxReqTools/rexxreqtools.library"
+      ],
+      "ver_strings": [
+        {
+          "path": "ReqTools/Catalogs/dansk/reqtools.catalog",
+          "ver": "$VER: reqtools.catalog 38.4 (2.1.94) by Jesper Juul"
+        },
+        {
+          "path": "ReqTools/Catalogs/dansk/reqtoolsprefs.catalog",
+          "ver": "$VER: reqtools.catalog 38.4 (17.4.94) by Jesper Juul"
+        },
+        {
+          "path": "ReqTools/Catalogs/deutsch/reqtools.catalog",
+          "ver": "$VER: reqtools.catalog 38.4 (2.1.94)"
+        },
+        {
+          "path": "ReqTools/Catalogs/deutsch/reqtoolsprefs.catalog",
+          "ver": "$VER: reqtoolsprefs.catalog 38.8 (25.1.97)"
+        },
+        {
+          "path": "ReqTools/Catalogs/español/reqtools.catalog",
+          "ver": "$VER: reqtools.catalog 38.3 (2.1.94)"
+        },
+        {
+          "path": "ReqTools/Catalogs/español/reqtoolsprefs.catalog",
+          "ver": "$VER: reqtoolsprefs.catalog 38.3 (17.4.94)"
+        },
+        {
+          "path": "ReqTools/Catalogs/français/reqtools.catalog",
+          "ver": "$VER: ReqTools.catalog 38.4 (11.12.95)"
+        },
+        {
+          "path": "ReqTools/Catalogs/français/reqtoolsprefs.catalog",
+          "ver": "$VER: ReqToolsPrefs.catalog 38.4 (11.12.95)"
+        },
+        {
+          "path": "ReqTools/Catalogs/italiano/reqtools.catalog",
+          "ver": "$VER: reqtools.catalog 38.8 (16.12.95)"
+        },
+        {
+          "path": "ReqTools/Catalogs/italiano/reqtoolsprefs.catalog",
+          "ver": "$VER: reqtoolsprefs.catalog 38.6 (16.12.95)"
+        },
+        {
+          "path": "ReqTools/Catalogs/magyar/reqtools.catalog",
+          "ver": "$VER: reqtools.catalog 38.1 (1.2.96)"
+        },
+        {
+          "path": "ReqTools/Catalogs/magyar/reqtoolsprefs.catalog",
+          "ver": "$VER: reqtoolsprefs.catalog 38.1 (1.2.96)"
+        },
+        {
+          "path": "ReqTools/Catalogs/nederlands/reqtools.catalog",
+          "ver": "$VER: reqtools.catalog 38.2 (2.1.94)"
+        },
+        {
+          "path": "ReqTools/Catalogs/nederlands/reqtoolsprefs.catalog",
+          "ver": "$VER: reqtoolsprefs.catalog 38.4 (17.4.94)"
+        },
+        {
+          "path": "ReqTools/Catalogs/norsk/reqtools.catalog",
+          "ver": "$VER: reqtools.catalog 38.3 (16.1.96)"
+        },
+        {
+          "path": "ReqTools/Catalogs/norsk/reqtoolsprefs.catalog",
+          "ver": "$VER: reqtoolsprefs.catalog 38.3 (16.1.96)"
+        },
+        {
+          "path": "ReqTools/Catalogs/polski/reqtools.catalog",
+          "ver": "$VER: reqtools.catalog 38.2 (21.11.95)"
+        },
+        {
+          "path": "ReqTools/Catalogs/polski/reqtoolsprefs.catalog",
+          "ver": "$VER: reqtoolsprefs.catalog 38.3 (21.11.95)"
+        },
+        {
+          "path": "ReqTools/Catalogs/português/reqtools.catalog",
+          "ver": "$VER: reqtools.catalog 38.2 (2.1.94)"
+        },
+        {
+          "path": "ReqTools/Catalogs/português/reqtoolsprefs.catalog",
+          "ver": "$VER: reqtoolsprefs.catalog 38.4 (17.4.94)"
+        }
+      ],
+      "unsafe_paths": [],
+      "warnings": []
+    },
+    "suggested_install": [
+      {
+        "op": "copy",
+        "source": "main",
+        "from": "ReqTools/libs/reqtools.library",
+        "to": "LIBS:"
+      },
+      {
+        "op": "copy",
+        "source": "main",
+        "from": "ReqTools/RexxReqTools/rexxreqtools.library",
+        "to": "LIBS:"
+      },
+      {
+        "op": "copy",
+        "source": "main",
+        "from": "ReqTools/C/FixAG",
+        "to": "C:"
+      }
+    ]
+  },
+  "install": [
+    {
+      "op": "copy",
+      "source": "main",
+      "from": "ReqTools/libs/reqtools.library",
+      "to": "LIBS:"
+    },
+    {
+      "op": "copy_tree",
+      "source": "main",
+      "from": "ReqTools/Catalogs",
+      "to": "LOCALE:Catalogs",
+      "optional": true
+    },
+    {
+      "op": "copy",
+      "source": "main",
+      "from": "ReqTools/ReqTools.guide",
+      "to": "${DOCDIR}/ReqTools/",
+      "optional": true
+    }
+  ],
+  "maintainers": [
+    "amiget project (draft)"
+  ]
+}

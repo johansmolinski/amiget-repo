@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "revision": 1,
+  "license": {
+    "name": "Public Domain",
+    "redistributable": true
+  },
+  "quality": "tested",
+  "id": "alpha-lib",
+  "name": "Alpha Library",
+  "version": "0.9",
+  "epoch": 1,
+  "summary": "Sample library after an epoch bump",
+  "categories": [
+    "libraries/misc",
+    "development/libs"
+  ],
+  "provides": [
+    "libalpha = 1:0.9",
+    "api:alpha"
+  ],
+  "sources": [
+    {
+      "id": "main",
+      "kind": "url",
+      "urls": [
+        "http://example.invalid/alpha-0.9.lha"
+      ],
+      "filename": "alpha-0.9.lha",
+      "size": 1024,
+      "sha256": "e9941696c3a5c3365983c1e73fd4e969777d3de6de576c96b20f22706358dc0f",
+      "archive": "lha"
+    }
+  ],
+  "install": [
+    {
+      "op": "copy",
+      "source": "main",
+      "from": "Alpha/alpha.library",
+      "to": "LIBS:"
+    }
+  ]
+}

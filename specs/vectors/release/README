@@ -1,0 +1,5 @@
+Release signature vectors (SPEC-002 3, 4). TEST-ONLY keys; the seeds are in ../crypto.txt.
+release, release.sig  valid release for agix/sample.agix, signed by trusted.key -> ACCEPT
+tampered/             same release.sig, release with one index-sha256 digit changed -> no valid signature
+rotation-00000001(.sig)  rotation statement (serial 1) adding a second TEST-ONLY key
+                      (ed25519:f1f40c411abf8c392df34b969a7a6cfe9a671b7b2602f0daedf8b15fd81d6cbf), signed by trusted.key -> applicable
